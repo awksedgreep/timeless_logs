@@ -93,6 +93,7 @@ defmodule TimelessLogs.LibsqlEngine do
           "(data ABI #{capabilities["data_abi"]}) on #{path}"
       )
 
+      attach_logger_handler()
       flush_timer = schedule_flush()
       vacuum_timer = schedule_vacuum()
 
@@ -235,8 +236,19 @@ defmodule TimelessLogs.LibsqlEngine do
 
   @impl true
   def terminate(_reason, state) do
+    :logger.remove_handler(TimelessLogs.Handler.handler_id())
     _ = LibsqlCandidate.execute(state.conn, "INSERT INTO #{@table}(#{@table}) VALUES ('flush')")
     Exqlite.Sqlite3.close(state.conn)
+  end
+
+  defp attach_logger_handler do
+    case :logger.add_handler(TimelessLogs.Handler.handler_id(), TimelessLogs.Handler, %{
+           level: :all
+         }) do
+      :ok -> :ok
+      {:error, {:already_exist, _}} -> :ok
+      _ -> :ok
+    end
   end
 
   defp schedule_flush do

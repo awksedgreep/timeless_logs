@@ -61,7 +61,7 @@ defmodule TimelessLogs.Application do
     [
       {Registry, keys: :duplicate, name: TimelessLogs.Registry},
       {TimelessLogs.LibsqlEngine, []}
-    ]
+    ] ++ http_child()
   end
 
   defp hot_tail_child do

@@ -52,8 +52,13 @@ defmodule TimelessLogs.IngestPressure do
 
   @spec total_queued() :: non_neg_integer()
   def total_queued do
-    {_ref, count} = :persistent_term.get(@key)
-    Enum.reduce(0..(count - 1), 0, fn shard, total -> total + queued(shard) end)
+    case :persistent_term.get(@key, nil) do
+      nil ->
+        0
+
+      {_ref, count} ->
+        Enum.reduce(0..(count - 1), 0, fn shard, total -> total + queued(shard) end)
+    end
   end
 
   @spec set_raw_debt(non_neg_integer()) :: :ok
@@ -64,8 +69,13 @@ defmodule TimelessLogs.IngestPressure do
 
   @spec raw_debt() :: non_neg_integer()
   def raw_debt do
-    {ref, count} = :persistent_term.get(@key)
-    :atomics.get(ref, count + 1)
+    case :persistent_term.get(@key, nil) do
+      nil ->
+        0
+
+      {ref, count} ->
+        :atomics.get(ref, count + 1)
+    end
   end
 
   @spec overloaded?(non_neg_integer()) :: boolean()

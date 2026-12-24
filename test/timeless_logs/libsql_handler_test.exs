@@ -63,6 +63,21 @@ defmodule TimelessLogs.LibsqlHandlerTest do
     TimelessLogs.Handler.log(event, %{})
   end
 
+  test "the application installs the Logger handler automatically" do
+    assert {:ok, %{module: TimelessLogs.Handler}} =
+             :logger.get_handler_config(TimelessLogs.Handler.handler_id())
+
+    message = "logged automatically #{System.unique_integer([:positive])}"
+    Logger.error(message, service: "auto")
+    assert :ok = TimelessLogs.flush()
+
+    assert {:ok, %TimelessLogs.Result{entries: [entry]}} =
+             TimelessLogs.query(message: message)
+
+    assert entry.message == message
+    assert entry.metadata["service"] == "auto"
+  end
+
   test "handler-written entries are persisted and queryable" do
     :ok = handler_log(:error, "handler boom", %{service: "api"})
     :ok = handler_log(:info, "handler hello", %{service: "api"})

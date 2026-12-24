@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Start the configured `TimelessLogs.HTTP` server under `engine: :libsql` too;
+  the libSQL supervisor previously stopped at the store and ignored `:http`.
+- Attach the `:logger` handler from the libSQL engine and detach it on
+  shutdown, so Logger output is captured in standalone libSQL applications.
+- Make `GET /health` safe on libSQL stores where the legacy ingest-pressure
+  gauges are not installed (returns `queued_entries: 0`, `raw_debt_bytes: 0`).
+
 This changelog starts at 1.5.5; earlier releases are recorded by git
 tags and `bench/results/*.md` session documents.
 
