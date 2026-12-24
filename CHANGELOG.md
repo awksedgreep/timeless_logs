@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.4 (2026-12-24)
 
 - Start the configured `TimelessLogs.HTTP` server under `engine: :libsql` too;
   the libSQL supervisor previously stopped at the store and ignored `:http`.
