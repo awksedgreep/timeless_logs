@@ -19,7 +19,7 @@ defmodule TimelessLogs.LibsqlReindexTest do
 
   @data_dir "test/tmp/libsql_reindex"
   @extension System.get_env("TIMELESS_EXT_PATH") ||
-               Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+               Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
 
   # What the store was created with before the alias spellings were indexed.
   @old_keys "service,path,status,host"

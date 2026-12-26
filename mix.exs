@@ -10,8 +10,8 @@ defmodule TimelessLogs.MixProject do
       test_ignore_filters: [~r"test/support/"],
       deps: deps(),
       description: "Embedded log compression and indexing for Elixir applications.",
-      source_url: "https://github.com/awksedgreep/timeless_logs",
-      homepage_url: "https://github.com/awksedgreep/timeless_logs",
+      source_url: "https://github.com/TimelessMetrics/timeless_logs",
+      homepage_url: "https://github.com/TimelessMetrics/timeless_logs",
       package: package(),
       docs: docs()
     ]
@@ -39,7 +39,7 @@ defmodule TimelessLogs.MixProject do
     [
       maintainers: ["Mark Cotner"],
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/awksedgreep/timeless_logs"},
+      links: %{"GitHub" => "https://github.com/TimelessMetrics/timeless_logs"},
       files: ~w(lib .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end

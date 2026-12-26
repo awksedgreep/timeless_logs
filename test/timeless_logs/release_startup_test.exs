@@ -525,7 +525,7 @@ defmodule TimelessLogs.ReleaseStartupTest do
 
   defp extension_path do
     System.get_env("TIMELESS_EXT_PATH") ||
-      Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+      Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
   end
 
   defp temp_dir(prefix) do

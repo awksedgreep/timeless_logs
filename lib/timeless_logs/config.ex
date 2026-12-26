@@ -7,7 +7,7 @@ defmodule TimelessLogs.Config do
   end
 
   # Storage engine selection: the deprecated Elixir block engine (default,
-  # unchanged) or the opt-in libSQL engine over the timeless-libsql vtab.
+  # unchanged) or the opt-in libSQL engine over the timeless-sqlite vtab.
   # The default flips in a later release per the port plan.
   @spec engine() :: :elixir | :libsql
   #

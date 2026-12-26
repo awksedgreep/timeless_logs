@@ -10,7 +10,7 @@ is small enough to port completely, but large enough to prove ingest, storage,
 query, discovery, cancellation, and process-failure behavior. If the boundary
 works, traces follow next. Metrics can reuse it after that; PromQL stays last.
 
-The matching `timeless-libsql` branch is also `poc/rust-data-plane`. The daemon
+The matching `timeless-sqlite` branch is also `poc/rust-data-plane`. The daemon
 and signal-neutral API code live there. This repository owns the compatibility
 suite and the eventual Phoenix control-plane client/supervision integration.
 The empty `timeless_metrics` POC branch remains parked for later.
@@ -34,7 +34,7 @@ The empty `timeless_metrics` POC branch remains parked for later.
 
 All measurements below were taken from `timeless_logs/main` at `4b70ffe`
 (`Release v1.5.0`) before either POC branch was created. The matching
-`timeless-libsql/master` baseline was `b18c04a`.
+`timeless-sqlite/master` baseline was `b18c04a`.
 
 Environment-specific results should be compared on the same machine and with
 the same commands. They are acceptance anchors, not general product claims.
@@ -118,7 +118,7 @@ starving reads.
 ### Session 1: standalone vertical slice
 
 - [x] Add signal-neutral `timeless-api` and `timelessd` crates to
-  `timeless-libsql`.
+  `timeless-sqlite`.
 - [x] Open SQLite, load the distributable `timeless-ext`, and create a
   `timeless_logs` virtual table.
 - [x] Implement `/health`, VictoriaLogs-compatible NDJSON ingest, basic LogsQL
@@ -175,7 +175,7 @@ starving reads.
 
 ## Session 1 checkpoint
 
-Implemented on the paired `timeless-libsql/poc/rust-data-plane` branch:
+Implemented on the paired `timeless-sqlite/poc/rust-data-plane` branch:
 
 - `timeless-api` parses NDJSON and the supported LogsQL subset, normalizes
   timestamps at the protocol/storage boundary, renders compatible NDJSON, and

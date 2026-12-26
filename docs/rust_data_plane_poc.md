@@ -1,6 +1,6 @@
 # Rust logs data-plane POC: clean restart
 
-This POC starts from `timeless_logs` `main` and `timeless-libsql` `master` on
+This POC starts from `timeless_logs` `main` and `timeless-sqlite` `master` on
 fresh paired branches named `poc/rust-logs-data-plane-v2`. The earlier
 `poc/rust-data-plane` branches are retained only as an audit trail. Their
 performance results are invalid and must not be used: that implementation
@@ -47,7 +47,7 @@ The replacement must preserve these existing `timeless_logs` semantics:
 
 ### Gate 0 — storage lifecycle
 
-Implemented first in `timeless-libsql/tools/logs-poc`:
+Implemented first in `timeless-sqlite/tools/logs-poc`:
 
 - bounded producer queue;
 - batch-blob ingest with no per-request flush;

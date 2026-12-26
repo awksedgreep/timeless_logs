@@ -2,7 +2,7 @@ defmodule TimelessLogs.LibsqlEngineTest do
   use ExUnit.Case, async: false
 
   @extension System.get_env("TIMELESS_EXT_PATH") ||
-               Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+               Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
 
   setup do
     dir = Path.join(System.tmp_dir!(), "tl_libsql_engine_#{System.unique_integer([:positive])}")

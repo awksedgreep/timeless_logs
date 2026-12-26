@@ -53,7 +53,7 @@ defmodule TimelessLogs.Application do
   end
 
   # Opt-in libSQL engine (port plan Session 1): one in-process writer over
-  # the timeless-libsql vtab. Subscriptions keep their Registry; the
+  # the timeless-sqlite vtab. Subscriptions keep their Registry; the
   # legacy buffer/index/compactor/hot-tail pipeline does not start.
   defp libsql_children do
     TimelessLogs.StorageEngine.put_engine(:libsql)

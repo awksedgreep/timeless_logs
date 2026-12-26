@@ -20,7 +20,7 @@ extension loaded, which connects the virtual table and so opens the engine,
 and `stats/2` then ran the whole detection again. The pragma now runs
 before the extension is loaded, and `stats/2` skips it: the same pages are
 checked, once. The same change in timeless_metrics took its startup check
-from 24.6 s to 2.65 s on a 3.1 GB store (awksedgreep/timeless_metrics#19).
+from 24.6 s to 2.65 s on a 3.1 GB store (TimelessMetrics/timeless_metrics#19).
 
 ## 1.11.2 (2026-09-11)
 
@@ -45,7 +45,7 @@ at most 100,000 entries by default (with explicit smaller or full-scan
 overrides). Subscriber and HTTP failures no longer take down storage work.
 
 The dependency baseline moves to ex_openzl 0.4.18 and exqlite 0.40.0. CI and
-release validation now build against timeless-libsql v0.8.3.
+release validation now build against timeless-sqlite v0.8.3.
 
 ## 1.11.0 (2026-08-11)
 
@@ -70,7 +70,7 @@ them. `zstd_*`/`openzl_*` remain the legacy engine's per-format breakdown and
 stay 0 on libSQL (adaptive columnar blocks — zstd is only an internal
 per-column strategy there).
 
-Pairs with timeless-libsql v0.6.1, whose engines auto-optimize from the flush
+Pairs with timeless-sqlite v0.6.1, whose engines auto-optimize from the flush
 heartbeat: embedded stores now compress without any host scheduling. Before
 this pairing, a libSQL store embedded via this package accumulated raw blocks
 indefinitely — durable and queryable, never compressed — and the dashboard
@@ -102,7 +102,7 @@ metadata key is re-checked in Elixir and a SQL `LIMIT` would cut the page short.
 list is not retroactive: startup reindexes an existing store and reconnects.
 Against an extension older than the `reindex` command it logs a warning and
 continues on the narrower list rather than refusing to start. Requires the
-timeless-libsql v0.6.0 extension to migrate.
+timeless-sqlite v0.6.0 extension to migrate.
 
 **Freed pages are returned to the filesystem.** Retention deletes blocks
 continuously inside the extension, but SQLite's default `auto_vacuum` leaves
@@ -147,7 +147,7 @@ three months (~2026-11).
 ## 1.6.0 (2026-08-09)
 
 **Opt-in libSQL storage engine** (`config :timeless_logs, engine: :libsql`)
-— the port of the runtime to the timeless-libsql v0.5.0 logs virtual
+— the port of the runtime to the timeless-sqlite v0.5.0 logs virtual
 table, replacing the deprecated Elixir block engine for hosts that opt
 in. One `logs.db` holds everything; rich log messages get CLP codec-8
 template compression at optimize; embedded and external (Rust
@@ -168,7 +168,7 @@ to the Rust owner by switching owners, not migrating data.
 
 ## 1.5.5 (2026-08-08)
 
-Validated against the released **timeless-libsql v0.5.0** and re-pinned
+Validated against the released **timeless-sqlite v0.5.0** and re-pinned
 the CI/release workflows to that tag (they previously built a pre-0.4.0
 development rev, 409 commits behind). The capability preflight —
 data ABI 1 + rich-v1 logs batches — passes unchanged, and the full
@@ -177,10 +177,10 @@ cold-parity validation over 8,193 entries) is green against v0.5.0.
 
 - **Message compression:** the migration's final `optimize` under a
   v0.5.0 extension now template-compresses rich log message columns
-  (CLP-style codec 8; timeless-libsql measured 1.29–2.44× smaller
+  (CLP-style codec 8; timeless-sqlite measured 1.29–2.44× smaller
   blocks on message-dominated corpora, with a per-block fallback that
   never regresses). Consequence: once a migrated `logs.db` has been
-  optimized by v0.5.0, its readers need timeless-libsql ≥ 0.5.0 —
+  optimized by v0.5.0, its readers need timeless-sqlite ≥ 0.5.0 —
   pre-0.5.0 extensions refuse the new blocks loudly.
 - The libSQL migration candidate now traps exits so its connection and
   WAL close even when the linked migration caller dies mid-run.

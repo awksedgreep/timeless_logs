@@ -1,6 +1,6 @@
 defmodule TimelessLogs.LibsqlEngine do
   @moduledoc """
-  In-process storage engine over the timeless-libsql `timeless_logs`
+  In-process storage engine over the timeless-sqlite `timeless_logs`
   virtual table — Session 1 of the port plan
   (`notes/libsql_engine_port_plan_2026-08-09.md`).
 

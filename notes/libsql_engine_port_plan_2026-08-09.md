@@ -4,7 +4,7 @@ Status: **Session 1 in progress.** Mirrors the completed timeless_metrics
 arc (notes in that repo: `libsql_storage_engine_migration_plan_2026-07-31.md`,
 shipped as its 6.2.3 opt-in → 6.3.0 default). Goal: replace the deprecated
 embedded Elixir block engine (SQLite index + `blocks/*.zst|.ozl` + buffer/
-compactor/hot-tail) with an in-process engine over the timeless-libsql
+compactor/hot-tail) with an in-process engine over the timeless-sqlite
 v0.5.0 `timeless_logs` virtual table. In-process is the point: the canvas/
 dashboard latency budget assumes no HTTP hop, and both embedded and
 external (Rust `timeless-logs-api`) modes then share ONE on-disk format —

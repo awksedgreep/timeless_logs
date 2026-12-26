@@ -5,7 +5,7 @@ defmodule TimelessLogs.LibsqlFacadeTest do
 
   @data_dir "test/tmp/libsql_facade"
   @extension System.get_env("TIMELESS_EXT_PATH") ||
-               Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+               Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
 
   setup do
     Application.stop(:timeless_logs)

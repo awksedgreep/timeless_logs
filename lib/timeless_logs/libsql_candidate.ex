@@ -363,7 +363,7 @@ defmodule TimelessLogs.LibsqlCandidate do
         "timeless_logs: could not bring #{table} indexed keys up to date " <>
           "(#{Exception.message(error)}). Continuing on the existing keys; searches on " <>
           "the unindexed spellings will scan rather than prune. Upgrading the " <>
-          "timeless-libsql extension and restarting applies them."
+          "timeless-sqlite extension and restarting applies them."
       )
 
       {:ok, :unsupported}
@@ -398,7 +398,7 @@ defmodule TimelessLogs.LibsqlCandidate do
               "timeless_logs: could not reindex #{table} for keys #{inspect(desired)} " <>
                 "(#{inspect(reason)}). Continuing on the existing keys #{inspect(current)}; " <>
                 "searches on the unindexed spellings will scan rather than prune. " <>
-                "Upgrading the timeless-libsql extension and restarting applies it."
+                "Upgrading the timeless-sqlite extension and restarting applies it."
             )
 
             {:ok, :unsupported}
