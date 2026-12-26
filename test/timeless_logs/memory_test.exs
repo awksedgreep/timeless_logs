@@ -10,6 +10,20 @@ defmodule TimelessLogs.MemoryTest do
     File.rm_rf!("test/tmp/memory_should_not_exist")
 
     Application.stop(:timeless_logs)
+
+    previous =
+      for key <- [
+            :storage,
+            :data_dir,
+            :flush_interval,
+            :max_buffer_size,
+            :retention_max_age,
+            :retention_max_size
+          ],
+          into: %{} do
+        {key, Application.get_env(:timeless_logs, key)}
+      end
+
     Application.put_env(:timeless_logs, :storage, :memory)
     Application.put_env(:timeless_logs, :data_dir, "test/tmp/memory_should_not_exist")
     Application.put_env(:timeless_logs, :flush_interval, 60_000)
@@ -20,7 +34,14 @@ defmodule TimelessLogs.MemoryTest do
 
     on_exit(fn ->
       Application.stop(:timeless_logs)
-      Application.put_env(:timeless_logs, :storage, :disk)
+
+      for {key, value} <- previous do
+        case value do
+          nil -> Application.delete_env(:timeless_logs, key)
+          _ -> Application.put_env(:timeless_logs, key, value)
+        end
+      end
+
       File.rm_rf!("test/tmp/memory_should_not_exist")
     end)
 

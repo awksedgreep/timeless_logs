@@ -14,12 +14,36 @@ defmodule TimelessLogs.PersistenceTest do
 
   setup do
     Application.stop(:timeless_logs)
+
+    previous =
+      for key <- [
+            :data_dir,
+            :storage,
+            :flush_interval,
+            :max_buffer_size,
+            :compaction_interval,
+            :retention_max_age,
+            :retention_max_size
+          ],
+          into: %{} do
+        {key, Application.get_env(:timeless_logs, key)}
+      end
+
     File.rm_rf!(@data_dir)
     File.mkdir_p!(Path.join(@data_dir, "blocks"))
 
     on_exit(fn ->
       Application.stop(:timeless_logs)
+
+      for {key, value} <- previous do
+        case value do
+          nil -> Application.delete_env(:timeless_logs, key)
+          _ -> Application.put_env(:timeless_logs, key, value)
+        end
+      end
+
       File.rm_rf!(@data_dir)
+      File.rm_rf!("test/tmp/mem_persist_test")
     end)
 
     :ok
